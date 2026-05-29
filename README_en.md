@@ -1,4 +1,4 @@
-# Russian Dissertation VAK CSL Style
+# Список литературы МГТУ диссертации (Zotero CSL style)
 
 Custom CSL style for Russian dissertation and VAK-style bibliographies in Zotero.
 

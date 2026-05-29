@@ -1,4 +1,4 @@
-# Russian Dissertation VAK CSL 样式
+# Список литературы МГТУ диссертации (Zotero CSL style)
 
 这是一个用于 Zotero 的自定义 CSL 样式，主要用于俄语博士/副博士论文参考文献列表，格式参考俄罗斯论文和 VAK 常见参考文献写法。
 
