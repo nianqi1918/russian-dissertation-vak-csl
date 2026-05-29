@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" initialize-with-hyphen="false" page-range-format="expanded">
+  <info>
+    <title>Russian Dissertation VAK Bibliography Custom</title>
+    <title-short>RU Dissertation VAK Custom</title-short>
+    <id>http://www.zotero.org/styles/russian-dissertation-vak-custom</id>
+    <link href="http://www.zotero.org/styles/russian-dissertation-vak-custom" rel="self"/>
+    <author>
+      <name>Custom CSL for Russian dissertation bibliography</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="generic-base"/>
+    <summary>Numeric citations with Russian dissertation/VAK-style bibliography formatting. Use Extra: Status: foreign for non-Russian items; Reviewed Title: title-first for items with four or more authors.</summary>
+    <updated>2026-05-06T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!--
+    Stable Zotero field conventions:
+    1. Russian items: leave Status empty. Recommended Zotero Language: ru.
+    2. English/non-Russian items: add "Status: foreign" in Extra.
+    3. Items with four or more authors: add "Reviewed Title: title-first" in Extra.
+    4. Article numbers: use Zotero Number or Extra "Number: xxxxxx".
+    5. Page ranges: enter Pages with a normal hyphen, e.g. 110-116.
+    6. Russian patents: use Zotero item type Patent. Recommended fields:
+       Number: patent number; Jurisdiction: Российская Федерация or РФ;
+       Section: IPC code, e.g. C12N 15/09; Publisher: applicant/patent holder;
+       Call Number: application number; Filing Date: submitted; Issue Date: published.
+  -->
+
+  <locale xml:lang="en-US">
+    <terms>
+      <term name="et-al">&#160;[et al.]</term>
+      <term name="and others">&#160;[и др.]</term>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="accessed-date">
+    <date variable="accessed" delimiter=".">
+      <date-part name="day" form="numeric-leading-zeros"/>
+      <date-part name="month" form="numeric-leading-zeros"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="date-ddmmyyyy-issued">
+    <date variable="issued" delimiter=".">
+      <date-part name="day" form="numeric-leading-zeros"/>
+      <date-part name="month" form="numeric-leading-zeros"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="date-ddmmyyyy-submitted">
+    <date variable="submitted" delimiter=".">
+      <date-part name="day" form="numeric-leading-zeros"/>
+      <date-part name="month" form="numeric-leading-zeros"/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="authors-front-ru">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="authors-front-en">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="first-author-back-ru">
+    <choose>
+      <if variable="author">
+        <names variable="author">
+          <name initialize-with="." delimiter=", " delimiter-precedes-last="never" delimiter-precedes-et-al="never" et-al-min="2" et-al-use-first="1"/>
+          <et-al term="and others"/>
+        </names>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="first-author-back-en">
+    <choose>
+      <if variable="author">
+        <names variable="author">
+          <name initialize-with="." delimiter=", " delimiter-precedes-last="never" delimiter-precedes-et-al="never" et-al-min="2" et-al-use-first="1"/>
+          <et-al term="et-al"/>
+        </names>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="authors-back-ru">
+    <names variable="author">
+      <name initialize-with="." delimiter=", " delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <macro name="authors-back-en">
+    <names variable="author">
+      <name initialize-with="." delimiter=", " delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <macro name="title-author-main-ru">
+    <choose>
+      <if variable="reviewed-title">
+        <group delimiter=" / ">
+          <text variable="title"/>
+          <text macro="first-author-back-ru"/>
+        </group>
+      </if>
+      <else>
+        <choose>
+          <if variable="author editor" match="any">
+            <group delimiter=" ">
+              <text macro="authors-front-ru"/>
+              <text variable="title"/>
+            </group>
+          </if>
+          <else>
+            <text variable="title"/>
+          </else>
+        </choose>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="title-author-main-en">
+    <choose>
+      <if variable="reviewed-title">
+        <group delimiter=" / ">
+          <text variable="title"/>
+          <text macro="first-author-back-en"/>
+        </group>
+      </if>
+      <else>
+        <choose>
+          <if variable="author editor" match="any">
+            <group delimiter=" ">
+              <text macro="authors-front-en"/>
+              <text variable="title"/>
+            </group>
+          </if>
+          <else>
+            <text variable="title"/>
+          </else>
+        </choose>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="visible-sort-key">
+    <choose>
+      <if variable="reviewed-title">
+        <text variable="title"/>
+      </if>
+      <else-if variable="author">
+        <names variable="author">
+          <name form="short" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="never"/>
+          <substitute>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="language-sort-key">
+    <choose>
+      <if variable="status">
+        <text value="1"/>
+      </if>
+      <else>
+        <text value="0"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="volume-ru">
+    <text variable="volume" prefix="Т. "/>
+  </macro>
+
+  <macro name="issue-ru">
+    <text variable="issue" prefix="№"/>
+  </macro>
+
+  <macro name="pages-ru">
+    <text variable="page" prefix="С. "/>
+  </macro>
+
+  <macro name="volume-en">
+    <text variable="volume" prefix="Vol. "/>
+  </macro>
+
+  <macro name="issue-en">
+    <text variable="issue" prefix="No. "/>
+  </macro>
+
+  <macro name="pages-or-number-en">
+    <choose>
+      <if variable="page">
+        <text variable="page" prefix="P. "/>
+      </if>
+      <else-if variable="number">
+        <text variable="number" prefix="Art. No. "/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <macro name="journal-source-ru">
+    <group delimiter=". " suffix=".">
+      <text variable="container-title"/>
+      <text macro="year"/>
+      <text macro="volume-ru"/>
+      <text macro="issue-ru"/>
+      <text macro="pages-ru"/>
+    </group>
+  </macro>
+
+  <macro name="journal-source-en">
+    <group delimiter=". " suffix=".">
+      <text variable="container-title"/>
+      <text macro="year"/>
+      <text macro="volume-en"/>
+      <text macro="issue-en"/>
+      <text macro="pages-or-number-en"/>
+    </group>
+  </macro>
+
+  <macro name="article-journal-ru">
+    <group delimiter=" // ">
+      <text macro="title-author-main-ru"/>
+      <text macro="journal-source-ru"/>
+    </group>
+  </macro>
+
+  <macro name="article-journal-en">
+    <group delimiter=" // ">
+      <text macro="title-author-main-en"/>
+      <text macro="journal-source-en"/>
+    </group>
+  </macro>
+
+  <macro name="conference-title-ru">
+    <group delimiter=" : ">
+      <text variable="container-title"/>
+      <choose>
+        <if variable="event">
+          <text variable="event"/>
+        </if>
+        <else-if variable="genre">
+          <text variable="genre"/>
+        </else-if>
+      </choose>
+    </group>
+  </macro>
+
+  <macro name="conference-title-en">
+    <choose>
+      <if variable="container-title">
+        <text variable="container-title"/>
+      </if>
+      <else-if variable="event">
+        <text variable="event"/>
+      </else-if>
+      <else>
+        <text variable="genre"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="conference-date-place">
+    <group prefix="(" suffix=")" delimiter=", ">
+      <text variable="event-place"/>
+      <date variable="event-date" form="text"/>
+    </group>
+  </macro>
+
+  <macro name="conference-heading-ru">
+    <group suffix=".">
+      <group delimiter=" ">
+        <text macro="conference-title-ru"/>
+        <text macro="conference-date-place"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="number-of-volumes-ru">
+    <text variable="number-of-volumes" prefix="В " suffix=" т"/>
+  </macro>
+
+  <macro name="volume-conference-ru">
+    <text variable="volume" prefix="Т. "/>
+  </macro>
+
+  <macro name="publisher-year-conference-ru">
+    <choose>
+      <if variable="publisher-place publisher issued" match="all">
+        <group suffix=".">
+          <text variable="publisher-place" suffix=": "/>
+          <text variable="publisher" suffix=", "/>
+          <text macro="year"/>
+        </group>
+      </if>
+      <else-if variable="publisher-place issued" match="all">
+        <group delimiter=", " suffix=".">
+          <text variable="publisher-place"/>
+          <text macro="year"/>
+        </group>
+      </else-if>
+      <else-if variable="publisher issued" match="all">
+        <group delimiter=", " suffix=".">
+          <text variable="publisher"/>
+          <text macro="year"/>
+        </group>
+      </else-if>
+      <else-if variable="issued">
+        <text macro="year" suffix="."/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <macro name="conference-source-ru">
+    <group delimiter=" ">
+      <text macro="conference-heading-ru"/>
+      <text macro="number-of-volumes-ru" suffix="."/>
+      <text macro="volume-conference-ru" suffix="."/>
+      <text macro="publisher-year-conference-ru"/>
+      <text macro="pages-ru" suffix="."/>
+    </group>
+  </macro>
+
+  <macro name="conference-source-en">
+    <group delimiter=". " suffix=".">
+      <text macro="conference-title-en"/>
+      <text macro="year"/>
+      <text macro="pages-or-number-en"/>
+    </group>
+  </macro>
+
+  <macro name="paper-conference-ru">
+    <group delimiter=" // ">
+      <text macro="title-author-main-ru"/>
+      <text macro="conference-source-ru"/>
+    </group>
+  </macro>
+
+  <macro name="paper-conference-en">
+    <group delimiter=" // ">
+      <text macro="title-author-main-en"/>
+      <text macro="conference-source-en"/>
+    </group>
+  </macro>
+
+  <macro name="publisher-book-ru">
+    <choose>
+      <if variable="publisher-place publisher" match="all">
+        <group>
+          <text variable="publisher-place" suffix=": "/>
+          <text variable="publisher"/>
+        </group>
+      </if>
+      <else-if variable="publisher-place">
+        <text variable="publisher-place"/>
+      </else-if>
+      <else>
+        <text variable="publisher"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="publisher-book-en">
+    <choose>
+      <if variable="publisher-place publisher" match="all">
+        <group>
+          <text variable="publisher-place" suffix=": "/>
+          <text variable="publisher"/>
+        </group>
+      </if>
+      <else-if variable="publisher-place">
+        <text variable="publisher-place"/>
+      </else-if>
+      <else>
+        <text variable="publisher"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="total-pages-ru">
+    <text variable="number-of-pages" suffix=" с"/>
+  </macro>
+
+  <macro name="total-pages-en">
+    <text variable="number-of-pages" suffix=" P"/>
+  </macro>
+
+  <macro name="book-ru">
+    <group delimiter=". " suffix=".">
+      <text macro="title-author-main-ru"/>
+      <text macro="publisher-book-ru"/>
+      <text macro="year"/>
+      <text macro="total-pages-ru"/>
+    </group>
+  </macro>
+
+  <macro name="book-en">
+    <group delimiter=". " suffix=".">
+      <text macro="title-author-main-en"/>
+      <group delimiter=", ">
+        <text macro="publisher-book-en"/>
+        <text macro="year"/>
+      </group>
+      <text macro="total-pages-en"/>
+    </group>
+  </macro>
+
+  <macro name="thesis-genre-ru">
+    <choose>
+      <if variable="genre">
+        <text variable="genre"/>
+      </if>
+      <else>
+        <text value="диссертация на соискание ученой степени кандидата технических наук"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="thesis-genre-en">
+    <choose>
+      <if variable="genre">
+        <text variable="genre"/>
+      </if>
+      <else>
+        <text value="Doctoral dissertation"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="thesis-ru">
+    <group delimiter=". " suffix=".">
+      <group delimiter=": ">
+        <text macro="title-author-main-ru"/>
+        <text macro="thesis-genre-ru"/>
+      </group>
+      <text variable="publisher-place"/>
+      <text macro="year"/>
+      <text macro="total-pages-ru"/>
+    </group>
+  </macro>
+
+  <macro name="thesis-en">
+    <group delimiter=". " suffix=".">
+      <group delimiter=": ">
+        <text macro="title-author-main-en"/>
+        <text macro="thesis-genre-en"/>
+      </group>
+      <text variable="publisher-place"/>
+      <text macro="year"/>
+      <text macro="total-pages-en"/>
+    </group>
+  </macro>
+
+  <macro name="webpage-ru">
+    <group delimiter=". " suffix=".">
+      <text variable="title"/>
+      <text macro="year"/>
+      <group delimiter=" ">
+        <text value="URL."/>
+        <text variable="URL"/>
+        <group prefix="(" suffix=")" delimiter=" ">
+          <text value="дата обращения:"/>
+          <text macro="accessed-date"/>
+        </group>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="webpage-en">
+    <group delimiter=". " suffix=".">
+      <text variable="title"/>
+      <text macro="year"/>
+      <group delimiter=" ">
+        <text value="URL."/>
+        <text variable="URL"/>
+        <group prefix="(" suffix=")" delimiter=" ">
+          <text value="accessed:"/>
+          <text macro="accessed-date"/>
+        </group>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="patent-heading-ru">
+    <group delimiter=", " suffix=".">
+      <group delimiter=" ">
+        <text value="Патент №"/>
+        <text variable="number"/>
+      </group>
+      <text variable="jurisdiction"/>
+      <text variable="section" prefix="МПК "/>
+    </group>
+  </macro>
+
+  <macro name="patent-applicant-ru">
+    <text variable="publisher" prefix="заявитель и патентообладатель "/>
+  </macro>
+
+  <macro name="patent-application-ru">
+    <text variable="call-number" prefix="№ "/>
+  </macro>
+
+  <macro name="patent-submitted-ru">
+    <text macro="date-ddmmyyyy-submitted" prefix="заявл. "/>
+  </macro>
+
+  <macro name="patent-published-ru">
+    <text macro="date-ddmmyyyy-issued" prefix="опубл. "/>
+  </macro>
+
+  <macro name="patent-title-authors-ru">
+    <choose>
+      <if variable="author">
+        <group delimiter=" / ">
+          <text variable="title"/>
+          <text macro="authors-back-ru"/>
+        </group>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="patent-ru">
+    <group delimiter=" ">
+      <text macro="patent-heading-ru"/>
+      <group delimiter="; " suffix=".">
+        <text macro="patent-title-authors-ru"/>
+        <text macro="patent-applicant-ru"/>
+        <text macro="patent-application-ru"/>
+        <text macro="patent-submitted-ru"/>
+        <text macro="patent-published-ru"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="patent-heading-en">
+    <group delimiter=", " suffix=".">
+      <group delimiter=" ">
+        <text value="Patent No."/>
+        <text variable="number"/>
+      </group>
+      <text variable="jurisdiction"/>
+      <text variable="section" prefix="IPC "/>
+    </group>
+  </macro>
+
+  <macro name="patent-applicant-en">
+    <text variable="publisher" prefix="applicant and patent holder "/>
+  </macro>
+
+  <macro name="patent-application-en">
+    <text variable="call-number" prefix="No. "/>
+  </macro>
+
+  <macro name="patent-submitted-en">
+    <text macro="date-ddmmyyyy-submitted" prefix="filed "/>
+  </macro>
+
+  <macro name="patent-published-en">
+    <text macro="date-ddmmyyyy-issued" prefix="published "/>
+  </macro>
+
+  <macro name="patent-title-authors-en">
+    <choose>
+      <if variable="author">
+        <group delimiter=" / ">
+          <text variable="title"/>
+          <text macro="authors-back-en"/>
+        </group>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="patent-en">
+    <group delimiter=" ">
+      <text macro="patent-heading-en"/>
+      <group delimiter="; " suffix=".">
+        <text macro="patent-title-authors-en"/>
+        <text macro="patent-applicant-en"/>
+        <text macro="patent-application-en"/>
+        <text macro="patent-submitted-en"/>
+        <text macro="patent-published-en"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="generic-ru">
+    <group delimiter=". " suffix=".">
+      <text macro="title-author-main-ru"/>
+      <text variable="container-title"/>
+      <text macro="year"/>
+      <text macro="pages-ru"/>
+    </group>
+  </macro>
+
+  <macro name="generic-en">
+    <group delimiter=". " suffix=".">
+      <text macro="title-author-main-en"/>
+      <text variable="container-title"/>
+      <text macro="year"/>
+      <text macro="pages-or-number-en"/>
+    </group>
+  </macro>
+
+  <macro name="bibliography-entry-ru">
+    <choose>
+      <if type="article-journal">
+        <text macro="article-journal-ru"/>
+      </if>
+      <else-if type="paper-conference">
+        <text macro="paper-conference-ru"/>
+      </else-if>
+      <else-if type="book">
+        <text macro="book-ru"/>
+      </else-if>
+      <else-if type="thesis">
+        <text macro="thesis-ru"/>
+      </else-if>
+      <else-if type="webpage">
+        <text macro="webpage-ru"/>
+      </else-if>
+      <else-if type="patent">
+        <text macro="patent-ru"/>
+      </else-if>
+      <else>
+        <text macro="generic-ru"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="bibliography-entry-en">
+    <choose>
+      <if type="article-journal">
+        <text macro="article-journal-en"/>
+      </if>
+      <else-if type="paper-conference">
+        <text macro="paper-conference-en"/>
+      </else-if>
+      <else-if type="book">
+        <text macro="book-en"/>
+      </else-if>
+      <else-if type="thesis">
+        <text macro="thesis-en"/>
+      </else-if>
+      <else-if type="webpage">
+        <text macro="webpage-en"/>
+      </else-if>
+      <else-if type="patent">
+        <text macro="patent-en"/>
+      </else-if>
+      <else>
+        <text macro="generic-en"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="bibliography-entry">
+    <choose>
+      <if variable="status">
+        <text macro="bibliography-entry-en"/>
+      </if>
+      <else>
+        <text macro="bibliography-entry-ru"/>
+      </else>
+    </choose>
+  </macro>
+
+  <citation collapse="citation-number" after-collapse-delimiter=", ">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography>
+    <sort>
+      <key macro="language-sort-key"/>
+      <key macro="visible-sort-key"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <text macro="bibliography-entry"/>
+    </layout>
+  </bibliography>
+</style>
