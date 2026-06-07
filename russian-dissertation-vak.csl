@@ -11,7 +11,7 @@
     <category citation-format="numeric"/>
     <category field="generic-base"/>
     <summary>Numeric citations with Russian dissertation/VAK-style bibliography formatting. Use Extra: Status: foreign for non-Russian items; Reviewed Title: title-first for items with four or more authors.</summary>
-    <updated>2026-05-06T00:00:00+00:00</updated>
+    <updated>2026-06-07T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -710,7 +710,7 @@
     </layout>
   </citation>
 
-  <bibliography>
+  <bibliography second-field-align="flush" entry-spacing="0" line-spacing="1">
     <sort>
       <key macro="language-sort-key"/>
       <key macro="visible-sort-key"/>
