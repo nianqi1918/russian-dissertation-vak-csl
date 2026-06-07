@@ -710,7 +710,7 @@
     </layout>
   </citation>
 
-  <bibliography second-field-align="flush" entry-spacing="0" line-spacing="1">
+  <bibliography second-field-align="margin" entry-spacing="0" line-spacing="1">
     <sort>
       <key macro="language-sort-key"/>
       <key macro="visible-sort-key"/>
